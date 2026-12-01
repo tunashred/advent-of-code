@@ -9,10 +9,8 @@ int main() {
     std::unordered_map<int, int> map;
     std::array<int, 3> ans{};
 
-
     while (std::getline(stream, line)) {
         int id = std::stoi(line);
-        std::cout << "id: " << id << '\n';
         if (map.find(id) != map.end()) {
             map[id] = map[id] + 1;
         } else {
