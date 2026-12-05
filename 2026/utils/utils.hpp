@@ -12,3 +12,13 @@ void print_map(const std::unordered_map<Key, Value>& map) {
     }
     std::cout << '\n';
 }
+
+template<typename T>
+void print_matrix(const std::vector<std::vector<T>> vec) {
+    for (const auto& line : vec) {
+        for (const auto& elem : line) {
+            std::cout << elem << " ";
+        }
+        std::cout << '\n';
+    }
+}
