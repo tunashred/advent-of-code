@@ -40,12 +40,15 @@ set(DEBUG_FLAGS
     -fverbose-asm
     -finstrument-functions
     -fno-inline
+    -fsanitize=address
+    -fno-omit-frame-pointer
 )
 
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
     add_compile_options(${RELEASE_FLAGS})
 elseif(CMAKE_BUILD_TYPE STREQUAL "Debug")
     add_compile_options(${DEBUG_FLAGS})
+    add_link_options(-fsanitize=address)
 endif()
 
 if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
