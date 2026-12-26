@@ -11,7 +11,7 @@ std::stringstream read_file(std::string_view file_name) {
 
     file.seekg(0, std::ios::end);
     std::streamsize file_size = file.tellg();
-    std::string temp_buffer(file_size, '\0');
+    std::string temp_buffer(static_cast<size_t>(file_size), '\0');
 
     file.seekg(0, std::ios::beg);
     if (!file.read(temp_buffer.data(), file_size)) {
