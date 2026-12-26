@@ -9,10 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 project(advent_of_code_2026 VERSION 0.1.0 LANGUAGES C CXX)
 
-#
-# Compile flags for any build type
-#
-set(COMPILE_FLAGS
+set(DEFAULT_COMPILE_FLAGS
     -Wall
     -Wextra
     -pthread
@@ -44,6 +41,8 @@ set(DEBUG_FLAGS
     -fno-omit-frame-pointer
 )
 
+add_compile_options(${DEFAULT_COMPILE_FLAGS})
+
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
     add_compile_options(${RELEASE_FLAGS})
 elseif(CMAKE_BUILD_TYPE STREQUAL "Debug")
@@ -63,3 +62,4 @@ add_subdirectory(utils)
 add_subdirectory(day_1)
 add_subdirectory(day_2)
 add_subdirectory(day_3)
+add_subdirectory(day_4)
