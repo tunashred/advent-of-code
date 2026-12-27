@@ -12,14 +12,33 @@ project(advent_of_code_2026 VERSION 0.1.0 LANGUAGES C CXX)
 set(DEFAULT_COMPILE_FLAGS
     -Wall
     -Wextra
-    -pthread
-    -Wshadow
-    -Wcast-align
-    -Wwrite-strings
-    -Wcast-qual
+    -Wpedantic
+    -Wunused
+    -Wunused-function
+    -Wunused-variable
+    -Wunused-parameter
+
+    # type safety
     -Wconversion
-    -Wunreachable-code
-    -fstack-usage
+    -Wsign-conversion
+    -Wcast-align
+    -Wcast-qual
+    -Wdouble-promotion
+    -Wold-style-cast
+
+    # logic/correctness
+    -Wshadow
+    -Wswitch-enum
+    -Wnull-dereference
+    -Wmisleading-indentation
+    -Wformat=2
+
+    # C++ specific
+    $<$<COMPILE_LANGUAGE:CXX>:-Wnon-virtual-dtor>
+    $<$<COMPILE_LANGUAGE:CXX>:-Woverloaded-virtual>
+    $<$<COMPILE_LANGUAGE:CXX>:-Wold-style-cast>
+
+    # arch specific
     -mavx
     -mavx2
     -march=native
@@ -37,7 +56,7 @@ set(DEBUG_FLAGS
     -fverbose-asm
     -finstrument-functions
     -fno-inline
-    -fsanitize=address
+    -fsanitize=address,undefined
     -fno-omit-frame-pointer
 )
 
