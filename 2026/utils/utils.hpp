@@ -3,6 +3,7 @@
 #include <iostream>
 #include <sstream>
 #include <iomanip>
+#include <unordered_set>
 
 std::stringstream read_file(std::string_view file_name);
 
@@ -18,6 +19,14 @@ template<typename Key, typename Value>
 void print_map(const std::unordered_map<Key, Value>& map) {
     for (const auto& it : map) {
         std::cout << it.first << ": " << it.second << '\n';
+    }
+    std::cout << '\n';
+}
+
+template<typename Key>
+void print_set(const std::unordered_set<Key>& set) {
+    for (const auto& element : set) {
+        std::cout << element << '\n';
     }
     std::cout << '\n';
 }
